@@ -656,12 +656,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <input type="password" id="cloud-password" autocomplete="current-password" placeholder="••••••" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
       </div>
       <p id="cloud-sync-msg" hidden class="font-body text-body-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-low"></p>
-      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
-        <button type="button" id="cloud-register-btn" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface hover:border-secondary font-label text-label-lg">
-          <span data-design-text-token="label-lg" data-i18n="cloudRegisterBtn">Criar conta</span>
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" id="cloud-forgot-btn" class="font-label text-label-sm text-secondary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-gutter-xs py-gutter-xs">
+          <span data-i18n="cloudForgotBtn">Esqueci a senha</span>
         </button>
-        <button type="button" id="cloud-login-btn" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">
-          <span data-design-text-token="label-lg" data-i18n="cloudLoginBtn">Entrar</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="cloud-register-btn" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface hover:border-secondary font-label text-label-lg">
+            <span data-design-text-token="label-lg" data-i18n="cloudRegisterBtn">Criar conta</span>
+          </button>
+          <button type="button" id="cloud-login-btn" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg" data-i18n="cloudLoginBtn">Entrar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cloud-reset-panel" hidden class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="cloud-reset-user" class="font-label text-label-sm text-on-surface-variant" data-i18n="cloudUserLabel">Usuário (3–24 caracteres)</label>
+        <input type="text" id="cloud-reset-user" autocomplete="username" placeholder="ex: comandanter2" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="cloud-reset-code" class="font-label text-label-sm text-on-surface-variant" data-i18n="cloudResetCodeLabel">Código de recuperação</label>
+        <input type="text" id="cloud-reset-code" autocomplete="off" placeholder="DBT-XXXX-XXXX" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-body-sm text-on-surface uppercase placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="cloud-reset-newpass" class="font-label text-label-sm text-on-surface-variant" data-i18n="cloudNewPassLabel">Nova senha (mín. 6 caracteres)</label>
+        <input type="password" id="cloud-reset-newpass" autocomplete="new-password" placeholder="••••••" class="bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+      <p id="cloud-reset-msg" hidden class="font-body text-body-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-low"></p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" id="cloud-reset-back-btn" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface hover:border-secondary font-label text-label-lg">
+          <span data-design-text-token="label-lg" data-i18n="cloudBackBtn">Voltar</span>
+        </button>
+        <button type="button" id="cloud-reset-submit-btn" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg" data-i18n="cloudResetSubmitBtn">Redefinir senha</span>
         </button>
       </div>
     </div>
@@ -679,6 +708,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-i18n="cloudLogoutBtn">Sair</span>
         </button>
       </div>
+
+      <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-i18n="cloudRecoveryTitle">Recuperação de senha</span>
+          <button type="button" id="cloud-gen-recovery-btn" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-secondary hover:border-secondary font-label text-label-sm shrink-0">
+            <span data-i18n="cloudGenRecoveryBtn">Gerar código</span>
+          </button>
+        </div>
+        <div id="cloud-recovery-box" hidden class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm bg-surface-container-lowest border border-outline-variant rounded px-gutter-sm py-gutter-xs">
+            <code id="cloud-recovery-code-val" class="font-mono text-title-sm text-primary select-all">DBT-XXXX-XXXX</code>
+            <button type="button" id="cloud-copy-recovery-btn" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface hover:text-primary font-label text-label-sm shrink-0">
+              <span data-i18n="cloudCopyBtn">Copiar</span>
+            </button>
+          </div>
+          <p class="font-body text-label-sm text-warning" data-i18n="cloudRecoveryWarn">Guarde este código em um local seguro. Ele permite trocar sua senha se você esquecer.</p>
+        </div>
+      </div>
+
       <p id="cloud-connected-msg" hidden class="font-body text-body-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-low"></p>
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
         <button type="button" id="cloud-pull-btn" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant text-on-surface hover:border-secondary font-label text-label-lg">
@@ -971,6 +1019,17 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
           cloudLastSyncLabel: 'Última sincronização: {time}',
           cloudSyncOk: 'Sincronizado com a nuvem!',
           cloudServerMissing: 'Servidor de nuvem não detectado (modo local). Publique no Cloudflare Workers para sincronizar.',
+          cloudForgotBtn: 'Esqueci a senha',
+          cloudResetCodeLabel: 'Código de recuperação',
+          cloudNewPassLabel: 'Nova senha (mín. 6 caracteres)',
+          cloudBackBtn: 'Voltar',
+          cloudResetSubmitBtn: 'Redefinir senha',
+          cloudRecoveryTitle: 'Recuperação de senha',
+          cloudGenRecoveryBtn: 'Gerar código',
+          cloudCopyBtn: 'Copiar',
+          cloudCopiedBtn: 'Copiado!',
+          cloudRecoveryWarn: 'Guarde este código em um local seguro. Ele permite trocar sua senha se você esquecer.',
+          cloudResetOk: 'Senha redefinida com sucesso!',
           unlocksMap: {
             'ASTROMECH SLOT': 'Slot Astromecânico',
             'BASE PAINT': 'Pintura da Base',
@@ -1143,6 +1202,17 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
           cloudLastSyncLabel: 'Last synced: {time}',
           cloudSyncOk: 'Synced with cloud!',
           cloudServerMissing: 'Cloud server not detected (local mode). Deploy to Cloudflare Workers to sync.',
+          cloudForgotBtn: 'Forgot password',
+          cloudResetCodeLabel: 'Recovery code',
+          cloudNewPassLabel: 'New password (min. 6 characters)',
+          cloudBackBtn: 'Back',
+          cloudResetSubmitBtn: 'Reset password',
+          cloudRecoveryTitle: 'Password recovery',
+          cloudGenRecoveryBtn: 'Generate code',
+          cloudCopyBtn: 'Copy',
+          cloudCopiedBtn: 'Copied!',
+          cloudRecoveryWarn: 'Save this code in a safe place. It lets you change your password if you forget it.',
+          cloudResetOk: 'Password reset successfully!',
           unlocksMap: {
             'ASTROMECH SLOT': 'Astromech Slot',
             'BASE PAINT': 'Base Paint',
@@ -3422,13 +3492,21 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
       const cloudIcon = document.getElementById('cloud-sync-icon');
       const cloudLabel = document.getElementById('cloud-sync-label');
       const cloudAuthPanel = document.getElementById('cloud-auth-panel');
+      const cloudResetPanel = document.getElementById('cloud-reset-panel');
       const cloudConnectedPanel = document.getElementById('cloud-connected-panel');
       const cloudUserInput = document.getElementById('cloud-username');
       const cloudPassInput = document.getElementById('cloud-password');
       const cloudMsgEl = document.getElementById('cloud-sync-msg');
+      const cloudResetUserInput = document.getElementById('cloud-reset-user');
+      const cloudResetCodeInput = document.getElementById('cloud-reset-code');
+      const cloudResetPassInput = document.getElementById('cloud-reset-newpass');
+      const cloudResetMsgEl = document.getElementById('cloud-reset-msg');
       const cloudConnectedMsgEl = document.getElementById('cloud-connected-msg');
       const cloudConnectedUserEl = document.getElementById('cloud-connected-user');
       const cloudLastSyncEl = document.getElementById('cloud-last-sync');
+      const cloudRecoveryBox = document.getElementById('cloud-recovery-box');
+      const cloudRecoveryCodeVal = document.getElementById('cloud-recovery-code-val');
+      let cloudResetView = false;
 
       function showCloudMsg(el, text, isError) {
         if (!el) return;
@@ -3455,8 +3533,11 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
         if (cloudLabel) {
           cloudLabel.textContent = loggedIn ? cloudAuth.username : t('cloudSyncBtn');
         }
-        if (cloudAuthPanel) cloudAuthPanel.hidden = loggedIn;
+        if (loggedIn) cloudResetView = false;
+        if (cloudAuthPanel) cloudAuthPanel.hidden = loggedIn || cloudResetView;
+        if (cloudResetPanel) cloudResetPanel.hidden = loggedIn || !cloudResetView;
         if (cloudConnectedPanel) cloudConnectedPanel.hidden = !loggedIn;
+        if (!loggedIn && cloudRecoveryBox) cloudRecoveryBox.hidden = true;
         if (loggedIn) {
           if (cloudConnectedUserEl) cloudConnectedUserEl.textContent = `@${cloudAuth.username}`;
           if (cloudLastSyncEl) {
@@ -3544,6 +3625,12 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
         cloudPushTimer = setTimeout(() => { cloudPush(false); }, 1200);
       }
 
+      function showRecoveryCode(code) {
+        if (!cloudRecoveryBox || !cloudRecoveryCodeVal || !code) return;
+        cloudRecoveryCodeVal.textContent = code;
+        cloudRecoveryBox.hidden = false;
+      }
+
       async function submitCloudAuth(endpoint) {
         const username = (cloudUserInput && cloudUserInput.value || '').trim();
         const password = (cloudPassInput && cloudPassInput.value) || '';
@@ -3566,6 +3653,9 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
           cloudAuth = { token: data.token, username: data.username, lastSync: 0 };
           saveCloudAuth();
           updateCloudUi();
+          if (data.recoveryCode) {
+            showRecoveryCode(data.recoveryCode);
+          }
           if (endpoint === '/api/register') {
             await cloudPush(true);
           } else {
@@ -3576,9 +3666,67 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
         }
       }
 
+      async function submitCloudReset() {
+        const username = (cloudResetUserInput && cloudResetUserInput.value || '').trim();
+        const recoveryCode = (cloudResetCodeInput && cloudResetCodeInput.value || '').trim().toUpperCase();
+        const newPassword = (cloudResetPassInput && cloudResetPassInput.value) || '';
+        showCloudMsg(cloudResetMsgEl, '', false);
+        try {
+          const res = await fetch('/api/reset-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, recoveryCode, newPassword })
+          });
+          const data = await res.json().catch(() => null);
+          if (!data) {
+            showCloudMsg(cloudResetMsgEl, t('cloudServerMissing'), true);
+            return;
+          }
+          if (!res.ok) {
+            showCloudMsg(cloudResetMsgEl, data.error || 'Erro', true);
+            return;
+          }
+          cloudAuth = { token: data.token, username: data.username, lastSync: 0 };
+          saveCloudAuth();
+          cloudResetView = false;
+          updateCloudUi();
+          showCloudMsg(cloudConnectedMsgEl, t('cloudResetOk'), false);
+          await cloudPull(true);
+        } catch (e) {
+          showCloudMsg(cloudResetMsgEl, t('cloudServerMissing'), true);
+        }
+      }
+
+      async function requestNewRecoveryCode() {
+        if (!cloudAuth || !cloudAuth.token) return;
+        showCloudMsg(cloudConnectedMsgEl, '', false);
+        try {
+          const res = await fetch('/api/recovery-code', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${cloudAuth.token}` }
+          });
+          const data = await res.json().catch(() => null);
+          if (!data) {
+            showCloudMsg(cloudConnectedMsgEl, t('cloudServerMissing'), true);
+            return;
+          }
+          if (!res.ok) {
+            showCloudMsg(cloudConnectedMsgEl, data.error || 'Erro', true);
+            return;
+          }
+          if (data.recoveryCode) {
+            showRecoveryCode(data.recoveryCode);
+          }
+        } catch (e) {
+          showCloudMsg(cloudConnectedMsgEl, t('cloudServerMissing'), true);
+        }
+      }
+
       if (cloudBtn && cloudModal) {
         cloudBtn.addEventListener('click', () => {
+          cloudResetView = false;
           showCloudMsg(cloudMsgEl, '', false);
+          showCloudMsg(cloudResetMsgEl, '', false);
           showCloudMsg(cloudConnectedMsgEl, '', false);
           updateCloudUi();
           cloudModal.showModal();
@@ -3593,11 +3741,50 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
       }
       const cloudRegBtn = document.getElementById('cloud-register-btn');
       const cloudLoginBtn = document.getElementById('cloud-login-btn');
+      const cloudForgotBtn = document.getElementById('cloud-forgot-btn');
+      const cloudResetBackBtn = document.getElementById('cloud-reset-back-btn');
+      const cloudResetSubmitBtn = document.getElementById('cloud-reset-submit-btn');
+      const cloudGenRecoveryBtn = document.getElementById('cloud-gen-recovery-btn');
+      const cloudCopyRecoveryBtn = document.getElementById('cloud-copy-recovery-btn');
       const cloudPullBtn = document.getElementById('cloud-pull-btn');
       const cloudPushBtn = document.getElementById('cloud-push-btn');
       const cloudLogoutBtn = document.getElementById('cloud-logout-btn');
       if (cloudRegBtn) cloudRegBtn.addEventListener('click', () => submitCloudAuth('/api/register'));
       if (cloudLoginBtn) cloudLoginBtn.addEventListener('click', () => submitCloudAuth('/api/login'));
+      if (cloudForgotBtn) {
+        cloudForgotBtn.addEventListener('click', () => {
+          cloudResetView = true;
+          if (cloudResetUserInput && cloudUserInput && cloudUserInput.value) {
+            cloudResetUserInput.value = cloudUserInput.value;
+          }
+          showCloudMsg(cloudMsgEl, '', false);
+          showCloudMsg(cloudResetMsgEl, '', false);
+          updateCloudUi();
+        });
+      }
+      if (cloudResetBackBtn) {
+        cloudResetBackBtn.addEventListener('click', () => {
+          cloudResetView = false;
+          showCloudMsg(cloudResetMsgEl, '', false);
+          updateCloudUi();
+        });
+      }
+      if (cloudResetSubmitBtn) cloudResetSubmitBtn.addEventListener('click', submitCloudReset);
+      if (cloudGenRecoveryBtn) cloudGenRecoveryBtn.addEventListener('click', requestNewRecoveryCode);
+      if (cloudCopyRecoveryBtn && cloudRecoveryCodeVal) {
+        cloudCopyRecoveryBtn.addEventListener('click', async () => {
+          const code = cloudRecoveryCodeVal.textContent || '';
+          if (!code) return;
+          try {
+            await navigator.clipboard.writeText(code);
+            const span = cloudCopyRecoveryBtn.querySelector('span');
+            if (span) {
+              span.textContent = t('cloudCopiedBtn');
+              setTimeout(() => { span.textContent = t('cloudCopyBtn'); }, 1500);
+            }
+          } catch (e) {}
+        });
+      }
       if (cloudPullBtn) cloudPullBtn.addEventListener('click', () => cloudPull(false));
       if (cloudPushBtn) cloudPushBtn.addEventListener('click', () => cloudPush(true));
       if (cloudLogoutBtn) {
@@ -3606,6 +3793,7 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
           saveCloudAuth();
           updateCloudUi();
           showCloudMsg(cloudMsgEl, '', false);
+          showCloudMsg(cloudResetMsgEl, '', false);
           showCloudMsg(cloudConnectedMsgEl, '', false);
         });
       }

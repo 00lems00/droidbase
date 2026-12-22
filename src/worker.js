@@ -97,13 +97,13 @@ export default {
         return jsonResponse({ error: 'A senha precisa ter pelo menos 6 caracteres.' }, 400);
       }
 
-      const existing = await env.DROIDBASE_SYNC.get(`user:${username}`);
+      const existing = await env.droidbase_sync.get(`user:${username}`);
       if (existing) {
         return jsonResponse({ error: 'Esse usuário já existe. Tente entrar.' }, 409);
       }
 
       const { saltHex, hashHex } = await hashPassword(password);
-      await env.DROIDBASE_SYNC.put(
+      await env.droidbase_sync.put(
         `user:${username}`,
         JSON.stringify({ saltHex, hashHex, createdAt: Date.now() })
       );
@@ -118,7 +118,7 @@ export default {
       const username = normalizeUser(body.username);
       const password = String(body.password || '');
 
-      const rawUser = await env.DROIDBASE_SYNC.get(`user:${username}`);
+      const rawUser = await env.droidbase_sync.get(`user:${username}`);
       if (!rawUser) {
         return jsonResponse({ error: 'Usuário ou senha inválidos.' }, 401);
       }
@@ -143,7 +143,7 @@ export default {
       }
 
       if (request.method === 'GET') {
-        const rawSave = await env.DROIDBASE_SYNC.get(`save:${username}`);
+        const rawSave = await env.droidbase_sync.get(`save:${username}`);
         if (!rawSave) return jsonResponse({ empty: true });
         return jsonResponse(JSON.parse(rawSave));
       }
@@ -157,7 +157,7 @@ export default {
           updatedAt: Date.now(),
           payload
         };
-        await env.DROIDBASE_SYNC.put(`save:${username}`, JSON.stringify(record));
+        await env.droidbase_sync.put(`save:${username}`, JSON.stringify(record));
         return jsonResponse({ ok: true, updatedAt: record.updatedAt });
       }
     }

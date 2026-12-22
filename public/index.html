@@ -1,9 +1,10 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DroidBase Tactical — Mapa da Base &amp; Rebirth Tracker</title>
+  <title>DroidBase</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 36 36&#39;%3E%3Crect width=&#39;36&#39; height=&#39;36&#39; rx=&#39;8&#39; fill=&#39;%23101824&#39; stroke=&#39;%23F5B82E&#39; stroke-width=&#39;2&#39;/%3E%3Cpath d=&#39;M18 7v3M12 13h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3zm-5 5v4m22-4v4&#39; stroke=&#39;%23F5B82E&#39; stroke-width=&#39;2&#39; stroke-linecap=&#39;round&#39; fill=&#39;none&#39;/%3E%3Ccircle cx=&#39;14.5&#39; cy=&#39;18.5&#39; r=&#39;1.75&#39; fill=&#39;%23F5B82E&#39;/%3E%3Ccircle cx=&#39;21.5&#39; cy=&#39;18.5&#39; r=&#39;1.75&#39; fill=&#39;%23F5B82E&#39;/%3E%3Cpath d=&#39;M14 23h8&#39; stroke=&#39;%23F5B82E&#39; stroke-width=&#39;2&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  <script id="tailwind-config" data-stitch-original-src="a53381297737cae3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
@@ -125,17 +126,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #263347; border-radius: 9999px; }
+
+    /* Variant Borders & Texts */
+    .tier-border-BASE { border-color: #9CA3AF !important; }
+    .tier-text-BASE { color: #9CA3AF !important; }
+    .tier-border-GOLD { border-color: #D97706 !important; }
+    .tier-text-GOLD { color: #F59E0B !important; }
+    .tier-border-DIA { border-color: #06B6D4 !important; }
+    .tier-text-DIA { color: #22D3EE !important; }
     .tier-rbw-border {
       border-color: transparent !important;
-      background-image: linear-gradient(#101824, #101824), linear-gradient(135deg, #FF5470, #FF9F45, #F2B632, #3DDC84, #4DD8FF, #A78BFA);
+      background-image: linear-gradient(#101824, #101824), linear-gradient(90deg, #EF4444, #EAB308, #22C55E, #3B82F6, #A855F7);
       background-origin: border-box;
       background-clip: padding-box, border-box;
     }
     .tier-rbw-text {
-      background: linear-gradient(90deg, #FF5470, #FF9F45, #F2B632, #3DDC84, #4DD8FF, #A78BFA);
+      background: linear-gradient(90deg, #EF4444, #EAB308, #22C55E, #3B82F6, #A855F7);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent !important;
+    }
+    .tier-border-BSK { border-color: #CBD5E1 !important; }
+    .tier-text-BSK { color: #CBD5E1 !important; }
+    .tier-border-GLC { border-color: #818CF8 !important; }
+    .tier-text-GLC { color: #A5B4FC !important; }
+    .tier-border-STL { border-color: #FEF08A !important; }
+    .tier-text-STL { color: #FEF08A !important; }
+    .tier-border-KYB { border-color: #34D399 !important; }
+    .tier-text-KYB { color: #34D399 !important; }
+    .tier-border-SCR { border-color: #DC2626 !important; }
+    .tier-text-SCR { color: #F87171 !important; }
+
+    /* Variant Badge Swatches */
+    .tier-chip-BASE { background-color: #9CA3AF; color: #0B1118; border-color: #9CA3AF; }
+    .tier-chip-GOLD { background-color: #D97706; color: #FEF3C7; border-color: #F59E0B; }
+    .tier-chip-DIA  { background-color: rgba(6, 182, 212, 0.22); color: #67E8F9; border-color: #06B6D4; }
+    .tier-chip-RBW  {
+      background: linear-gradient(90deg, #EF4444, #EAB308, #22C55E, #3B82F6, #A855F7);
+      color: #FFFFFF;
+      border-color: transparent;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+    .tier-chip-BSK  {
+      background: linear-gradient(135deg, #475569 0%, #64748B 50%, #475569 100%);
+      color: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+    .tier-chip-GLC  {
+      background-color: #1E1B4B;
+      background-image: radial-gradient(rgba(255,255,255,0.85) 1px, transparent 1px), radial-gradient(rgba(255,255,255,0.55) 1px, transparent 1px);
+      background-size: 12px 12px, 17px 17px;
+      background-position: 0 0, 5px 7px;
+      color: #E0E7FF;
+      border-color: #818CF8;
+    }
+    .tier-chip-STL  { background-color: #09090B; color: #FEF08A; border-color: #FEF08A; }
+    .tier-chip-KYB-unowned {
+      background-color: #E2E8F0;
+      color: #475569;
+      border-color: #64748B;
+      border-style: dashed;
+    }
+    .tier-chip-KYB-green  { background-color: #10B981; color: #FFFFFF; border-color: #34D399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.45); }
+    .tier-chip-KYB-blue   { background-color: #2563EB; color: #FFFFFF; border-color: #60A5FA; box-shadow: 0 0 8px rgba(96, 165, 250, 0.45); }
+    .tier-chip-KYB-purple { background-color: #9333EA; color: #FFFFFF; border-color: #C084FC; box-shadow: 0 0 8px rgba(192, 132, 252, 0.45); }
+    .tier-chip-KYB-yellow { background-color: #FACC15; color: #09090B; border-color: #FEF08A; box-shadow: 0 0 8px rgba(254, 240, 138, 0.5); }
+    .tier-chip-SCR  {
+      background-color: #18181B;
+      color: #FCA5A5;
+      border-color: #DC2626;
+      box-shadow: 0 0 8px rgba(220, 38, 38, 0.45);
     }
   </style>
 </head>
@@ -143,18 +203,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[1024px] max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- TOP COMMAND HEADER -->
-    <header class="bg-surface-container-low border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-      <div class="flex items-center gap-gutter-md">
-        <div class="w-9 h-9 rounded bg-primary-container border border-primary flex items-center justify-center text-primary">
+    <header class="bg-surface-container-low border border-outline-variant rounded-md px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary-container border border-primary flex items-center justify-center text-primary shrink-0">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
         </div>
-        <div>
-          <h1 class="font-headline text-headline-sm text-on-surface leading-tight" data-design-text-token="headline-sm">DroidBase Tactical</h1>
-          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm" data-i18n="subtitle">Star Wars Droid Tycoon · Index, Base &amp; Renascimentos</p>
-        </div>
+        <h1 class="font-headline text-headline-sm text-on-surface leading-tight tracking-tight" data-design-text-token="headline-sm">DroidBase</h1>
       </div>
 
-      <!-- View & Language Controls -->
+      <!-- View & Settings Controls -->
       <div class="flex flex-wrap items-center gap-gutter-sm">
         <div class="inline-flex items-center bg-surface-container border border-outline-variant rounded p-gutter-xs gap-gutter-xs" role="group" aria-label="Modo de visualização">
           <button type="button" id="mode-index-btn" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">
@@ -168,25 +225,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
         </div>
 
-        <div class="inline-flex items-center bg-surface-container border border-outline-variant rounded p-gutter-xs gap-gutter-xs" role="group" aria-label="Backup JSON">
-          <button type="button" id="export-json-btn" title="Exportar JSON" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm inline-flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">download</span>
-            <span data-i18n="exportJson">Exportar</span>
+        <!-- Profile / Settings Dropdown -->
+        <div id="settings-menu-wrap" class="relative">
+          <button type="button" id="settings-menu-btn" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-gutter-xs bg-surface-container border border-outline-variant hover:border-outline rounded px-gutter-sm py-1.5 text-on-surface font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="cloud-sync-icon" class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">cloud_off</span>
+            <span id="cloud-sync-label" class="font-mono text-label-sm max-w-28 truncate" data-i18n="settingsMenuLabel">Conta</span>
+            <span class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">expand_more</span>
           </button>
-          <button type="button" id="import-json-btn" title="Importar JSON" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm inline-flex items-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">upload</span>
-            <span data-i18n="importJson">Importar</span>
-          </button>
-          <input type="file" id="import-json-input" accept=".json,application/json" hidden>
-          <button type="button" id="cloud-sync-btn" title="Sincronizar na nuvem" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm inline-flex items-center gap-gutter-xs">
-            <span id="cloud-sync-icon" class="material-symbols-outlined text-body-sm" aria-hidden="true">cloud_off</span>
-            <span id="cloud-sync-label" data-i18n="cloudSyncBtn">Nuvem</span>
-          </button>
-        </div>
 
-        <div class="inline-flex items-center bg-surface-container border border-outline-variant rounded p-gutter-xs gap-gutter-xs" role="group" aria-label="Idioma">
-          <button type="button" id="lang-pt-btn" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary font-mono text-label-sm">BR</button>
-          <button type="button" id="lang-en-btn" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-mono text-label-sm">EN</button>
+          <div id="settings-dropdown" hidden class="absolute right-0 mt-2 w-60 bg-surface-container border border-outline-variant rounded-md shadow-xl p-gutter-sm z-40 flex flex-col gap-gutter-xs">
+            <button type="button" id="cloud-sync-btn" class="w-full px-gutter-sm py-gutter-xs rounded-sm text-left text-on-surface hover:bg-surface-container-high font-label text-label-sm inline-flex items-center justify-between gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span id="cloud-menu-icon" class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">cloud_off</span>
+                <span id="cloud-menu-label" data-i18n="cloudSyncBtn">Nuvem</span>
+              </span>
+              <span class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <div class="border-t border-outline-variant my-0.5"></div>
+
+            <button type="button" id="export-json-btn" class="w-full px-gutter-sm py-gutter-xs rounded-sm text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">download</span>
+              <span data-i18n="exportJson">Exportar</span>
+            </button>
+            <button type="button" id="import-json-btn" class="w-full px-gutter-sm py-gutter-xs rounded-sm text-left text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">upload</span>
+              <span data-i18n="importJson">Importar</span>
+            </button>
+            <input type="file" id="import-json-input" accept=".json,application/json" hidden>
+
+            <div class="border-t border-outline-variant my-0.5"></div>
+
+            <div class="px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-on-surface-variant" data-i18n="languageLabel">Idioma</span>
+              <div class="inline-flex items-center bg-surface-container-low border border-outline-variant rounded p-0.5 gap-0.5" role="group" aria-label="Idioma">
+                <button type="button" id="lang-pt-btn" class="px-gutter-sm py-0.5 rounded-sm bg-primary text-on-primary font-mono text-label-sm">BR</button>
+                <button type="button" id="lang-en-btn" class="px-gutter-sm py-0.5 rounded-sm text-on-surface-variant hover:text-on-surface font-mono text-label-sm">EN</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -292,9 +369,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </aside>
       </div>
 
-      <!-- Missing Index Droids List -->
+      <!-- Missing Index & Fusion Droids List -->
       <section id="index-missing-section" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
         <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="inline-flex items-center bg-surface-container border border-outline-variant rounded p-gutter-xs gap-gutter-xs" role="tablist" aria-label="Listas do Index">
+            <button type="button" id="index-tab-missing" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">
+              <span data-i18n="indexMissingTab">Droids Faltantes</span>
+            </button>
+            <button type="button" id="index-tab-fusion" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">merge_type</span>
+              <span data-i18n="indexFusionTab">Droids para Fusão</span>
+            </button>
+          </div>
+
           <div class="flex flex-wrap items-center gap-gutter-sm">
             <div class="relative">
               <span class="material-symbols-outlined text-body-md text-on-surface-variant absolute left-2.5 top-2" aria-hidden="true">search</span>
@@ -305,7 +392,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-i18n="missingOnly">Só os que faltam</span>
             </label>
           </div>
-          <h3 class="font-headline text-label-lg text-on-surface uppercase" data-design-text-token="label-lg" data-i18n="indexMissingTitle">Droids Faltando no Index</h3>
         </header>
 
         <div id="index-missing-list" class="flex flex-col gap-gutter-xs max-h-96 overflow-y-auto pr-gutter-xs"></div>
@@ -442,8 +528,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- UNIFIED TOP-DOWN ARCHITECTURAL BLUEPRINT (Desktop md+) -->
       <div id="base-map-blueprint" class="hidden md:block relative w-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden max-w-xl mx-auto" style="aspect-ratio: 4 / 3;">
-        <img id="bp-img-1" src="images/image_1.png" alt="Planta top-down da base Droid Tycoon — 1º Andar" class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none">
-        <img id="bp-img-2" src="images/image_2.png" alt="Planta top-down da base Droid Tycoon — 2º Andar" hidden class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none">
+        <img id="bp-img-1" src="https://lh3.googleusercontent.com/aida/ALJJyrCgvbKzpwCn8CvLyzKuNUHdf1GXUbIGDa6laP-WCcDaTe6otv_NduP5CjptTWfCgWRAKs_0EoOiIB-6e4fPfaGajEDpVNcXcEOIFTkofm5z07GZMdxQjF1s3TwdsttdXHF9CEdvd1cf0zkY7Y3zjq13_Umtf1rgzpcX-sJZaiQZcpwB6hIWO7Srcd9nYDi0nQD-Ukr4Ch-L6kTwBBiAQU7B0i9_3LPhuYzONI8002fKvyHvYEjHW1wFWw" alt="Planta top-down da base Droid Tycoon — 1º Andar" class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none" data-stitch-original-src="e554ea28e9b385bc===../../uploads/gemini_generated_image_8644d355e979c53f-407639.jpg">
+        <img id="bp-img-2" src="https://lh3.googleusercontent.com/aida/ALJJyrC_ehI5CCe0EggKK5KqKD0JJdxGqZrSZpEpuuZ08nQ3wb5ugbA8qbFnySqvz_PBhudYOcrEmaOsWKahZsuxkMacnOAqmz1ipDiQoHoc6k95eCZLs1hhaO6gd0xf31mEx3wSeDAP9BClUotGwuvcow0FvuMahGUrR1RIFSIN1lgzTOFkMNfYu7ol4g5xJn79w_UR4TyvNVEaxHjiWZqpT1jNCpvqGqFXKX2Csh-xb3-IrLzwXueaAMNM0fQ" alt="Planta top-down da base Droid Tycoon — 2º Andar" hidden class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none" data-stitch-original-src="f46533f2f9e96534===../../uploads/gemini_generated_image_90dfcf5a2ddd847e-5b6b26.jpg">
 
         <!-- Interactive Station, Workbench & Chip Nodes Layer -->
         <div id="blueprint-nodes" class="absolute inset-0"></div>
@@ -752,15 +838,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     (function() {
       const TIERS = ['BASE', 'GOLD', 'DIA', 'RBW', 'BSK', 'GLC', 'STL', 'KYB', 'SCR'];
       const TIER_COLORS = {
-        BASE: { border: 'border-tier-base', text: 'text-tier-base', bg: 'bg-surface-container-high' },
-        GOLD: { border: 'border-tier-gold', text: 'text-tier-gold', bg: 'bg-primary-container' },
-        DIA:  { border: 'border-tier-dia',  text: 'text-tier-dia',  bg: 'bg-secondary-container' },
+        BASE: { border: 'tier-border-BASE', text: 'tier-text-BASE', bg: 'bg-surface-container-high' },
+        GOLD: { border: 'tier-border-GOLD', text: 'tier-text-GOLD', bg: 'bg-primary-container' },
+        DIA:  { border: 'tier-border-DIA',  text: 'tier-text-DIA',  bg: 'bg-secondary-container' },
         RBW:  { border: 'tier-rbw-border',  text: 'tier-rbw-text',  bg: 'bg-surface-container' },
-        BSK:  { border: 'border-tier-bsk',  text: 'text-tier-bsk',  bg: 'bg-primary-container' },
-        GLC:  { border: 'border-tier-glc',  text: 'text-tier-glc',  bg: 'bg-zone-astromech-bg' },
-        STL:  { border: 'border-tier-stl',  text: 'text-tier-stl',  bg: 'bg-secondary-container' },
-        KYB:  { border: 'border-tier-kyb',  text: 'text-tier-kyb',  bg: 'bg-zone-worker-bg' },
-        SCR:  { border: 'border-tier-scr',  text: 'text-tier-scr',  bg: 'bg-zone-battle-bg' }
+        BSK:  { border: 'tier-border-BSK',  text: 'tier-text-BSK',  bg: 'bg-surface-container-high' },
+        GLC:  { border: 'tier-border-GLC',  text: 'tier-text-GLC',  bg: 'bg-zone-astromech-bg' },
+        STL:  { border: 'tier-border-STL',  text: 'tier-text-STL',  bg: 'bg-surface-container-lowest' },
+        KYB:  { border: 'tier-border-KYB',  text: 'tier-text-KYB',  bg: 'bg-zone-worker-bg' },
+        SCR:  { border: 'tier-border-SCR',  text: 'tier-text-SCR',  bg: 'bg-zone-battle-bg' }
+      };
+
+      const KYBER_COLORS = ['green', 'blue', 'purple', 'yellow'];
+      function getTierChipClass(tierName, owned, kyberColor) {
+        if (tierName === 'KYB') {
+          if (!owned) return 'tier-chip-KYB-unowned';
+          const kc = KYBER_COLORS.includes(kyberColor) ? kyberColor : 'green';
+          return `tier-chip-KYB-${kc}`;
+        }
+        return `tier-chip-${tierName}`;
+      }
+
+      const FUSION_RECIPES = {
+        'ION PROBE':   [{ id: 'MOUSE', qty: 2 }, { id: 'ID10', qty: 1 }],
+        'QUAD SENTRY': [{ id: 'R5', qty: 2 }, { id: 'ID10', qty: 1 }],
+        'LFT-3R':      [{ id: 'GONK', qty: 1 }, { id: 'IMPERIAL PROBE', qty: 2 }],
+        'WHL-EX':      [{ id: 'MOUSE', qty: 2 }, { id: 'ARG', qty: 1 }],
+        'ZRO-TEC':     [{ id: 'ID10', qty: 2 }, { id: '2BB', qty: 1 }],
+        'BTL-R':       [{ id: 'B1 BATTLE', qty: 1 }, { id: 'BDX EXPLORER', qty: 1 }, { id: 'R9', qty: 1 }],
+        'N-UL':        [{ id: 'GUNRUNNER', qty: 1 }, { id: 'BB', qty: 1 }, { id: 'B1 HEAVY', qty: 1 }],
+        'STRD-3':      [{ id: 'SENATE HOVERCAM', qty: 2 }, { id: 'MPH', qty: 1 }],
+        'SCRP-R':      [{ id: 'GONK', qty: 1 }, { id: 'GROUNDMECH', qty: 1 }, { id: 'R6', qty: 1 }],
+        'ARM-CORE':    [{ id: 'ARG', qty: 2 }, { id: 'B2 HEAVY', qty: 1 }],
+        'OPT-AR':      [{ id: 'R2', qty: 2 }, { id: 'B2 SUPER', qty: 1 }],
+        'BI-BIT':      [{ id: 'R9', qty: 2 }, { id: 'EGL', qty: 1 }],
+        'RO-TOR':      [{ id: 'PIT', qty: 1 }, { id: 'B1 BATTLE', qty: 1 }, { id: 'BB9', qty: 1 }],
+        'FUS-3':       [{ id: 'B-U4D', qty: 2 }, { id: 'R7', qty: 1 }],
+        'QIK-BIT':     [{ id: 'GROUNDMECH', qty: 2 }, { id: 'BB9', qty: 1 }],
+        'HV-EE':       [{ id: 'J09-4MN', qty: 1 }, { id: 'BB9', qty: 2 }],
+        'ORB-XL':      [{ id: 'CB', qty: 1 }, { id: 'GUNRUNNER', qty: 1 }, { id: 'B2-RP', qty: 1 }],
+        'TOR-Q':       [{ id: 'KT', qty: 2 }, { id: 'B2-RP', qty: 1 }],
+        'RIV-3T':      [{ id: 'RIC', qty: 1 }, { id: 'IG', qty: 1 }, { id: 'KX', qty: 1 }],
+        'LUG-G':       [{ id: 'ID10', qty: 1 }, { id: 'R5', qty: 1 }, { id: 'LOADLIFTER', qty: 1 }],
+        'LOW-MO':      [{ id: 'A-LT', qty: 2 }, { id: 'LOADLIFTER', qty: 1 }],
+        'SKM-MR':      [{ id: 'A-LT', qty: 2 }, { id: 'SNOW MOUSE', qty: 1 }],
+        'AXI-POD':     [{ id: 'BDX EXPLORER', qty: 1 }, { id: 'R7', qty: 1 }, { id: 'RIC', qty: 1 }],
+        'MO-TRO':      [{ id: 'A-LT', qty: 2 }, { id: 'ECG', qty: 1 }],
+        'SRV-O':       [{ id: 'B1 HEAVY', qty: 2 }, { id: 'RIC-1200', qty: 1 }],
+        'X-ONK':       [{ id: 'GONK', qty: 1 }, { id: 'KX', qty: 2 }],
+        'AX-L':        [{ id: 'MPH', qty: 1 }, { id: 'IG', qty: 2 }],
+        'KL-NK':       [{ id: 'PZ', qty: 2 }, { id: 'RIC', qty: 1 }]
       };
 
       const DROID_ROSTER = [{"id":"MOUSE","name":"MOUSE","slug":"mouse","img":"/cards/droids/mouse.webp","type":"worker","rarity":"Common"},{"id":"PIT","name":"PIT","slug":"pit","img":"/cards/droids/pit.webp","type":"worker","rarity":"Common"},{"id":"GONK","name":"GONK","slug":"gonk","img":"/cards/droids/gonk.webp","type":"worker","rarity":"Common"},{"id":"ION PROBE","name":"ION PROBE","slug":"ion-probe","img":"/cards/droids/ion-probe.webp","type":"worker","rarity":"Common"},{"id":"CB","name":"CB","slug":"cb","img":"/cards/droids/cb.webp","type":"astromech","rarity":"Common"},{"id":"R3","name":"R3","slug":"r3","img":"/cards/droids/r3.webp","type":"astromech","rarity":"Common"},{"id":"R5","name":"R5","slug":"r5","img":"/cards/droids/r5.webp","type":"astromech","rarity":"Common"},{"id":"R8","name":"R8","slug":"r8","img":"/cards/droids/r8.webp","type":"astromech","rarity":"Common"},{"id":"QUAD SENTRY","name":"QUAD SENTRY","slug":"quad-sentry","img":"/cards/droids/quad-sentry.webp","type":"astromech","rarity":"Common"},{"id":"IMPERIAL PROBE","name":"IMPERIAL PROBE","slug":"imperial-probe","img":"/cards/droids/imperial-probe.webp","type":"battle","rarity":"Common"},{"id":"B1 BATTLE","name":"B1 BATTLE","slug":"b1-battle","img":"/cards/droids/b1-battle.webp","type":"battle","rarity":"Common"},{"id":"DRK-1 PROBE","name":"DRK-1 PROBE","slug":"drk-1-probe","img":"/cards/droids/drk-1-probe.webp","type":"battle","rarity":"Common"},{"id":"ID10","name":"ID10","slug":"id10","img":"/cards/droids/id10.webp","type":"battle","rarity":"Common"},{"id":"LFT-3R","name":"LFT-3R","slug":"lft-3r","img":"/cards/droids/lft-3r.webp","type":"battle","rarity":"Common"},{"id":"BDX EXPLORER","name":"BDX EXPLORER","slug":"bdx-explorer","img":"/cards/droids/bdx-explorer.webp","type":"worker","rarity":"Rare"},{"id":"ARG","name":"ARG","slug":"arg","img":"/cards/droids/arg.webp","type":"worker","rarity":"Rare"},{"id":"SENATE HOVERCAM","name":"SENATE HOVERCAM","slug":"senate-hovercam","img":"/cards/droids/senate-hovercam.webp","type":"worker","rarity":"Rare"},{"id":"B-U4D","name":"B-U4D","slug":"b-u4d","img":"/cards/droids/b-u4d.webp","type":"worker","rarity":"Rare"},{"id":"BAL-CORE","name":"BAL-CORE","slug":"bal-core","img":"/cards/droids/bal-core.webp","type":"worker","rarity":"Rare"},{"id":"ROLL-R","name":"ROLL-R","slug":"roll-r","img":"/cards/droids/roll-r.webp","type":"worker","rarity":"Rare"},{"id":"WHL-EX","name":"WHL-EX","slug":"whl-ex","img":"/cards/droids/whl-ex.png","type":"worker","rarity":"Rare"},{"id":"EG-58","name":"EG-58","slug":"eg-58","img":"/cards/droids/eg-58.png","type":"worker","rarity":"Rare"},{"id":"2BB","name":"2BB","slug":"2bb","img":"/cards/droids/2bb.webp","type":"astromech","rarity":"Rare"},{"id":"A-LT","name":"A-LT","slug":"a-lt","img":"/cards/droids/a-lt.webp","type":"astromech","rarity":"Rare"},{"id":"R4","name":"R4","slug":"r4","img":"/cards/droids/r4.webp","type":"astromech","rarity":"Rare"},{"id":"R9","name":"R9","slug":"r9","img":"/cards/droids/r9.webp","type":"astromech","rarity":"Rare"},{"id":"ZRO-TEC","name":"ZRO-TEC","slug":"zro-tec","img":"/cards/droids/zro-tec.png","type":"astromech","rarity":"Rare"},{"id":"B1 SECURITY","name":"B1 SECURITY","slug":"b1-security","img":"/cards/droids/b1-security.webp","type":"battle","rarity":"Rare"},{"id":"NAV-EX","name":"NAV-EX","slug":"nav-ex","img":"/cards/droids/nav-ex.webp","type":"battle","rarity":"Rare"},{"id":"VECT-ARM","name":"VECT-ARM","slug":"vect-arm","img":"/cards/droids/vect-arm.webp","type":"battle","rarity":"Rare"},{"id":"HOV-R","name":"HOV-R","slug":"hov-r","img":"/cards/droids/hov-r.webp","type":"battle","rarity":"Rare"},{"id":"BTL-R","name":"BTL-R","slug":"btl-r","img":"/cards/droids/btl-r.png","type":"battle","rarity":"Rare"},{"id":"SA-5","name":"SA-5","slug":"sa-5","img":"/cards/droids/sa-5.png","type":"lobby","rarity":"Rare"},{"id":"GROUNDMECH","name":"GROUNDMECH","slug":"groundmech","img":"/cards/droids/groundmech.webp","type":"worker","rarity":"Epic"},{"id":"LO","name":"LO","slug":"lo","img":"/cards/droids/lo.webp","type":"worker","rarity":"Epic"},{"id":"AMP WALKER","name":"AMP WALKER","slug":"amp-walker","img":"/cards/droids/amp-walker.webp","type":"worker","rarity":"Epic"},{"id":"SEN-TRI","name":"SEN-TRI","slug":"sen-tri","img":"/cards/droids/sen-tri.webp","type":"worker","rarity":"Epic"},{"id":"OPTI-POD","name":"OPTI-POD","slug":"opti-pod","img":"/cards/droids/opti-pod.webp","type":"worker","rarity":"Epic"},{"id":"GUNRUNNER","name":"GUNRUNNER","slug":"gunrunner","img":"/cards/droids/gunrunner.webp","type":"worker","rarity":"Epic"},{"id":"N-UL","name":"N-UL","slug":"n-ul","img":"/cards/droids/n-ul.png","type":"worker","rarity":"Epic"},{"id":"EGL","name":"EGL","slug":"egl","img":"/cards/droids/egl.png","type":"worker","rarity":"Epic"},{"id":"KT","name":"KT","slug":"kt","img":"/cards/droids/kt.png","type":"worker","rarity":"Epic"},{"id":"STRD-3","name":"STRD-3","slug":"strd-3","img":"/cards/droids/strd-3.webp","type":"worker","rarity":"Epic"},{"id":"BB","name":"BB","slug":"bb","img":"/cards/droids/bb.webp","type":"astromech","rarity":"Epic"},{"id":"R2","name":"R2","slug":"r2","img":"/cards/droids/r2.webp","type":"astromech","rarity":"Epic"},{"id":"R6","name":"R6","slug":"r6","img":"/cards/droids/r6.webp","type":"astromech","rarity":"Epic"},{"id":"TRAK-R","name":"TRAK-R","slug":"trak-r","img":"/cards/droids/trak-r.webp","type":"astromech","rarity":"Epic"},{"id":"ORB-WALKER","name":"ORB-WALKER","slug":"orb-walker","img":"/cards/droids/orb-walker.webp","type":"astromech","rarity":"Epic"},{"id":"UTIL-TEC","name":"UTIL-TEC","slug":"util-tec","img":"/cards/droids/util-tec.webp","type":"astromech","rarity":"Epic"},{"id":"SCRP-R","name":"SCRP-R","slug":"scrp-r","img":"/cards/droids/scrp-r.png","type":"astromech","rarity":"Epic"},{"id":"MPH","name":"MPH","slug":"mph","img":"/cards/droids/mph.png","type":"astromech","rarity":"Epic"},{"id":"BI-BIT","name":"BI-BIT","slug":"bi-bit","img":"/cards/droids/bi-bit.webp","type":"astromech","rarity":"Epic"},{"id":"B1 HEAVY","name":"B1 HEAVY","slug":"b1-heavy","img":"/cards/droids/b1-heavy.webp","type":"battle","rarity":"Epic"},{"id":"B2 SUPER","name":"B2 SUPER","slug":"b2-super","img":"/cards/droids/b2-super.webp","type":"battle","rarity":"Epic"},{"id":"B2 HEAVY","name":"B2 HEAVY","slug":"b2-heavy","img":"/cards/droids/b2-heavy.webp","type":"battle","rarity":"Epic"},{"id":"STRIKE-ORB","name":"STRIKE-ORB","slug":"strike-orb","img":"/cards/droids/strike-orb.webp","type":"battle","rarity":"Epic"},{"id":"HAUL-R","name":"HAUL-R","slug":"haul-r","img":"/cards/droids/haul-r.webp","type":"battle","rarity":"Epic"},{"id":"LNG-SHOT","name":"LNG-SHOT","slug":"lng-shot","img":"/cards/droids/lng-shot.webp","type":"battle","rarity":"Epic"},{"id":"ARM-CORE","name":"ARM-CORE","slug":"arm-core","img":"/cards/droids/arm-core.png","type":"battle","rarity":"Epic"},{"id":"OPT-AR","name":"OPT-AR","slug":"opt-ar","img":"/cards/droids/opt-ar.png","type":"battle","rarity":"Epic"},{"id":"LOM","name":"LOM","slug":"lom","img":"/cards/droids/lom.png","type":"lobby","rarity":"Epic"},{"id":"PROTO-ROLLER","name":"PROTO-ROLLER","slug":"proto-roller","img":"/cards/droids/proto-roller.webp","type":"worker","rarity":"Legendary"},{"id":"MECHA-DROID","name":"MECHA-DROID","slug":"mecha-droid","img":"/cards/droids/mecha-droid.webp","type":"worker","rarity":"Legendary"},{"id":"MONO-WLKR","name":"MONO-WLKR","slug":"mono-wlkr","img":"/cards/droids/mono-wlkr.webp","type":"worker","rarity":"Legendary"},{"id":"RO-TOR","name":"RO-TOR","slug":"ro-tor","img":"/cards/droids/ro-tor.png","type":"worker","rarity":"Legendary"},{"id":"FUS-3","name":"FUS-3","slug":"fus-3","img":"/cards/droids/fus-3.png","type":"worker","rarity":"Legendary"},{"id":"J09-4MN","name":"J09-4MN","slug":"j09-4mn","img":"/cards/droids/j09-4mn.png","type":"worker","rarity":"Legendary"},{"id":"PLNK","name":"PLNK","slug":"plnk","img":"/cards/droids/plnk.png","type":"worker","rarity":"Legendary"},{"id":"BB9","name":"BB9","slug":"bb9","img":"/cards/droids/bb9.webp","type":"astromech","rarity":"Legendary"},{"id":"R7","name":"R7","slug":"r7","img":"/cards/droids/r7.webp","type":"astromech","rarity":"Legendary"},{"id":"QIK-BIT","name":"QIK-BIT","slug":"qik-bit","img":"/cards/droids/qik-bit.png","type":"astromech","rarity":"Legendary"},{"id":"HV-EE","name":"HV-EE","slug":"hv-ee","img":"/cards/droids/hv-ee.webp","type":"astromech","rarity":"Legendary"},{"id":"B2-RP","name":"B2-RP","slug":"b2-rp","img":"/cards/droids/b2-rp.webp","type":"battle","rarity":"Legendary"},{"id":"CYCLO-GRAV","name":"CYCLO-GRAV","slug":"cyclo-grav","img":"/cards/droids/cyclo-grav.webp","type":"battle","rarity":"Legendary"},{"id":"OPTI-STRK","name":"OPTI-STRK","slug":"opti-strk","img":"/cards/droids/opti-strk.webp","type":"battle","rarity":"Legendary"},{"id":"ORB-XL","name":"ORB-XL","slug":"orb-xl","img":"/cards/droids/orb-xl.png","type":"battle","rarity":"Legendary"},{"id":"TOR-Q","name":"TOR-Q","slug":"tor-q","img":"/cards/droids/tor-q.webp","type":"battle","rarity":"Legendary"},{"id":"PZ","name":"PZ","slug":"pz","img":"/cards/droids/pz.png","type":"lobby","rarity":"Legendary"},{"id":"SNOW MOUSE","name":"SNOW MOUSE","slug":"snow-mouse","img":"/cards/droids/snow-mouse.png","type":"worker","rarity":"Mythic"},{"id":"RIC","name":"RIC","slug":"ric","img":"/cards/droids/ric.png","type":"worker","rarity":"Mythic"},{"id":"LOADLIFTER","name":"LOADLIFTER","slug":"loadlifter","img":"/cards/droids/loadlifter.png","type":"worker","rarity":"Mythic"},{"id":"LEP","name":"LEP","slug":"lep","img":"/cards/droids/lep.png","type":"worker","rarity":"Mythic"},{"id":"RIC-1200","name":"RIC-1200","slug":"ric-1200","img":"/cards/droids/ric-1200.png","type":"worker","rarity":"Mythic"},{"id":"RIV-3T","name":"RIV-3T","slug":"riv-3t","img":"/cards/droids/riv-3t.png","type":"worker","rarity":"Mythic"},{"id":"LUG-G","name":"LUG-G","slug":"lug-g","img":"/cards/droids/lug-g.png","type":"worker","rarity":"Mythic"},{"id":"LOW-MO","name":"LOW-MO","slug":"low-mo","img":"/cards/droids/low-mo.png","type":"worker","rarity":"Mythic"},{"id":"DRFT-R","name":"DRFT-R","slug":"drft-r","img":"/cards/droids/drft-r.png","type":"astromech","rarity":"Mythic"},{"id":"CYCLENS","name":"CYCLENS","slug":"cyclens","img":"/cards/droids/cyclens.png","type":"astromech","rarity":"Mythic"},{"id":"MO-TRAK","name":"MO-TRAK","slug":"mo-trak","img":"/cards/droids/mo-trak.png","type":"astromech","rarity":"Mythic"},{"id":"TRI-TEK","name":"TRI-TEK","slug":"tri-tek","img":"/cards/droids/tri-tek.png","type":"astromech","rarity":"Mythic"},{"id":"AXI-POD","name":"AXI-POD","slug":"axi-pod","img":"/cards/droids/axi-pod.png","type":"astromech","rarity":"Mythic"},{"id":"ECG","name":"ECG","slug":"ecg","img":"/cards/droids/ecg.png","type":"astromech","rarity":"Mythic"},{"id":"MO-TRO","name":"MO-TRO","slug":"mo-tro","img":"/cards/droids/mo-tro.webp","type":"astromech","rarity":"Mythic"},{"id":"SKM-MR","name":"SKM-MR","slug":"skm-mr","img":"/cards/droids/skm-mr.webp","type":"astromech","rarity":"Mythic"},{"id":"IG","name":"IG","slug":"ig","img":"/cards/droids/ig.png","type":"battle","rarity":"Mythic"},{"id":"KX","name":"KX","slug":"kx","img":"/cards/droids/kx.png","type":"battle","rarity":"Mythic"},{"id":"SRV-O","name":"SRV-O","slug":"srv-o","img":"/cards/droids/srv-o.png","type":"battle","rarity":"Mythic"},{"id":"X-ONK","name":"X-ONK","slug":"x-onk","img":"/cards/droids/x-onk.png","type":"battle","rarity":"Mythic"},{"id":"AX-L","name":"AX-L","slug":"ax-l","img":"/cards/droids/ax-l.webp","type":"battle","rarity":"Mythic"},{"id":"TDA","name":"TDA","slug":"tda","img":"/cards/droids/tda.png","type":"lobby","rarity":"Mythic"},{"id":"KL-NK","name":"KL-NK","slug":"kl-nk","img":"/cards/droids/kl-nk.webp","type":"lobby","rarity":"Mythic"},{"id":"B2EMO","name":"B2EMO","slug":"b2emo","img":"/cards/droids/b2emo.webp","type":"worker","rarity":"Iconic"},{"id":"DJ-R3X","name":"DJ-R3X","slug":"dj-r3x","img":"/cards/droids/dj-r3x.webp","type":"worker","rarity":"Iconic"},{"id":"D-0","name":"D-0","slug":"d-0","img":"/cards/droids/d-0.webp","type":"worker","rarity":"Iconic"},{"id":"BB-8","name":"BB-8","slug":"bb-8","img":"/cards/droids/bb-8.webp","type":"astromech","rarity":"Iconic"},{"id":"CB-23","name":"CB-23","slug":"cb-23","img":"/cards/droids/cb-23.webp","type":"astromech","rarity":"Iconic"},{"id":"R2-D2","name":"R2-D2","slug":"r2-d2","img":"/cards/droids/r2-d2.webp","type":"astromech","rarity":"Iconic"},{"id":"CHOPPER","name":"CHOPPER","slug":"chopper","img":"/cards/droids/chopper.webp","type":"astromech","rarity":"Iconic"},{"id":"BOSS B9","name":"BOSS B9","slug":"boss-b9","img":"/cards/droids/boss-b9.webp","type":"astromech","rarity":"Iconic"},{"id":"MISTER BONES","name":"MISTER BONES","slug":"mister-bones","img":"/cards/droids/mister-bones.webp","type":"battle","rarity":"Iconic"},{"id":"IG-11 MARSHAL","name":"IG-11 MARSHAL","slug":"ig-11-marshal","img":"/cards/droids/ig-11-marshal.webp","type":"battle","rarity":"Iconic"},{"id":"WG-22","name":"WG-22","slug":"wg-22","img":"/cards/droids/wg-22.png","type":"battle","rarity":"Iconic"},{"id":"B1 MERCENARY","name":"B1 MERCENARY","slug":"b1-mercenary","img":"/cards/droids/b1-mercenary.webp","type":"battle","rarity":"Iconic"},{"id":"C-3P0","name":"C-3P0","slug":"c-3p0","img":"/cards/droids/c-3p0.png","type":"lobby","rarity":"Iconic"},{"id":"SCOURGE PRIME","name":"SCOURGE PRIME","slug":"scourge-prime","img":"/cards/droids/scourge-prime.png","type":"lobby","rarity":"Iconic"}];
@@ -1030,6 +1157,14 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
           cloudCopiedBtn: 'Copiado!',
           cloudRecoveryWarn: 'Guarde este código em um local seguro. Ele permite trocar sua senha se você esquecer.',
           cloudResetOk: 'Senha redefinida com sucesso!',
+          settingsMenuLabel: 'Conta',
+          languageLabel: 'Idioma',
+          indexMissingTab: 'Droids Faltantes',
+          indexFusionTab: 'Droids para Fusão',
+          indexFusionEmpty: 'Nenhum droid de fusão encontrado neste filtro.',
+          fusionRecipeTitle: 'Receita de Fusão',
+          fusionRuleHint: 'Rebirth 3+ · Variante = menor ingrediente',
+          kyberColorLabel: 'Cor Kyber',
           unlocksMap: {
             'ASTROMECH SLOT': 'Slot Astromecânico',
             'BASE PAINT': 'Pintura da Base',
@@ -1213,6 +1348,14 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
           cloudCopiedBtn: 'Copied!',
           cloudRecoveryWarn: 'Save this code in a safe place. It lets you change your password if you forget it.',
           cloudResetOk: 'Password reset successfully!',
+          settingsMenuLabel: 'Account',
+          languageLabel: 'Language',
+          indexMissingTab: 'Missing Droids',
+          indexFusionTab: 'Fusion Droids',
+          indexFusionEmpty: 'No fusion droids match this filter.',
+          fusionRecipeTitle: 'Fusion Recipe',
+          fusionRuleHint: 'Rebirth 3+ · Variant = lowest ingredient',
+          kyberColorLabel: 'Kyber Color',
           unlocksMap: {
             'ASTROMECH SLOT': 'Astromech Slot',
             'BASE PAINT': 'Base Paint',
@@ -1281,6 +1424,8 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
         indexSearch: '',
         indexMissingSearch: '',
         indexMissingOnly: true,
+        indexMissingTab: 'missing',
+        kyberColor: 'green',
         indexSelectedDroid: null,
         selectedSummaryZone: null,
         globalCreditMult: savedGlobalMult,
@@ -2913,6 +3058,46 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
           ? Object.entries(futureReqs[d.id]).map(([tierKey, lvl]) => `${tierKey} · R${lvl}`).join(', ')
           : t('indexNoRebirthReq');
 
+        const recipe = FUSION_RECIPES[d.id];
+        const recipeHtml = recipe ? `
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">merge_type</span>
+                <span>${t('fusionRecipeTitle')}</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              ${recipe.map(ing => {
+                const hasVar = isDroidCollected(ing.id, state.indexVariant);
+                const inBase = stations.some(s => s.droid === ing.id);
+                return `
+                  <button type="button" data-jump-droid="${ing.id}" class="w-full px-gutter-sm py-1 rounded bg-surface-container border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-xs text-left">
+                    <span class="inline-flex items-center gap-gutter-xs min-w-0">
+                      <span class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center shrink-0">${getDroidIllustration(ing.id, 'w-5 h-5')}</span>
+                      <span class="font-mono text-label-sm text-primary shrink-0">${ing.qty}x</span>
+                      <span class="font-mono text-label-sm text-on-surface truncate">${ing.id}</span>
+                    </span>
+                    <span class="material-symbols-outlined text-body-sm shrink-0 ${hasVar ? 'text-success' : inBase ? 'text-secondary' : 'text-outline'}" aria-hidden="true">${hasVar ? 'check_circle' : inBase ? 'inventory_2' : 'radio_button_unchecked'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">${t('fusionRuleHint')}</p>
+          </div>
+        ` : '';
+
+        const kyberPickerHtml = state.indexVariant === 'KYB' ? `
+          <div class="flex items-center justify-between gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant">${t('kyberColorLabel')}</span>
+            <div class="flex items-center gap-1.5">
+              ${KYBER_COLORS.map(kc => `
+                <button type="button" data-kyber-color="${kc}" title="${kc}" class="w-5 h-5 rounded-full border tier-chip-KYB-${kc} ${state.kyberColor === kc ? 'ring-2 ring-on-surface' : 'opacity-70 hover:opacity-100'}"></button>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
         panel.innerHTML = `
           <div class="flex flex-col items-center gap-gutter-sm text-center">
             <div class="w-full py-gutter-md rounded-md bg-surface-container-lowest border ${tc.border} flex items-center justify-center relative">
@@ -2924,7 +3109,7 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
             <h3 class="font-headline italic uppercase text-headline-sm text-on-surface tracking-wide">${d.name}</h3>
 
             <div class="flex flex-wrap items-center justify-center gap-gutter-xs">
-              <span class="font-mono text-label-sm uppercase ${tc.text}">${variantText}</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm border font-mono text-label-sm uppercase ${getTierChipClass(state.indexVariant, collected, state.kyberColor)}">${variantText}</span>
               <span class="px-gutter-sm py-gutter-xs rounded-full font-mono text-label-sm uppercase ${rarityBadgeCls}">${rarityText}</span>
             </div>
 
@@ -2944,6 +3129,9 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
               <span>${t('indexFlawless')}</span>
             </button>
           </div>
+
+          ${kyberPickerHtml}
+          ${recipeHtml}
 
           <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
             <div class="flex flex-col gap-gutter-xs">
@@ -2966,6 +3154,26 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
 
         const flwToggle = document.getElementById('detail-toggle-flawless');
         if (flwToggle) flwToggle.addEventListener('click', () => toggleDroidFlawless(d.id));
+
+        panel.querySelectorAll('[data-jump-droid]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-jump-droid');
+            if (targetId) {
+              state.indexSelectedDroid = targetId;
+              renderIndex();
+            }
+          });
+        });
+
+        panel.querySelectorAll('[data-kyber-color]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const kc = btn.getAttribute('data-kyber-color');
+            if (kc) {
+              state.kyberColor = kc;
+              renderIndex();
+            }
+          });
+        });
 
         const goBaseBtn = document.getElementById('index-go-base-btn');
         if (goBaseBtn) {
@@ -3006,10 +3214,11 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
           TIERS.forEach(tierName => {
             const count = DROID_ROSTER.filter(d => isDroidCollected(d.id, tierName)).length;
             const isActive = state.indexVariant === tierName;
+            const chipCls = getTierChipClass(tierName, true, state.kyberColor);
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = `w-full px-gutter-sm py-gutter-xs rounded border flex items-center justify-between font-mono text-label-sm transition-colors duration-state-change ${isActive ? 'bg-primary-container border-primary text-on-primary-container' : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`;
-            btn.innerHTML = `<span>${(t('variantLabels') && t('variantLabels')[tierName]) || VARIANT_LABELS[tierName] || tierName}</span><span class="tabular-nums">${count}/${DROID_ROSTER.length}</span>`;
+            btn.innerHTML = `<span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm border shrink-0 ${chipCls}"></span><span>${(t('variantLabels') && t('variantLabels')[tierName]) || VARIANT_LABELS[tierName] || tierName}</span></span><span class="tabular-nums">${count}/${DROID_ROSTER.length}</span>`;
             btn.addEventListener('click', () => {
               state.indexVariant = tierName;
               renderIndex();
@@ -3054,6 +3263,7 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
             const collected = isDroidCollected(d.id, state.indexVariant);
             const flawless = !!state.indexFlawless[d.id];
             const isSelected = state.indexSelectedDroid === d.id;
+            const isFusion = Boolean(FUSION_RECIPES[d.id]);
             const rColor = RARITY_COLORS[d.rarity] || 'text-on-surface-variant';
 
             const card = document.createElement('div');
@@ -3076,7 +3286,8 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
                 <span class="font-mono text-label-sm text-on-surface truncate w-full text-center ${collected ? '' : 'text-on-surface-variant'}">${d.name}</span>
               </div>
 
-              <div class="flex items-center justify-center pt-gutter-xs border-t border-outline-variant">
+              <div class="flex items-center justify-center gap-1 pt-gutter-xs border-t border-outline-variant">
+                ${isFusion ? `<span class="material-symbols-outlined text-body-sm text-primary" title="${t('fusionRecipeTitle')}" aria-hidden="true">merge_type</span>` : ''}
                 <span class="font-label text-label-sm ${rColor}">${(t('rarityLabels') && t('rarityLabels')[d.rarity]) || d.rarity}</span>
               </div>
             `;
@@ -3116,9 +3327,15 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
         if (!container) return;
         container.innerHTML = '';
         const q = (state.indexMissingSearch || '').trim().toLowerCase();
+        const isFusionTab = state.indexMissingTab === 'fusion';
 
         const items = DROID_ROSTER.filter(d => {
-          if (q && !d.name.toLowerCase().includes(q) && !d.id.toLowerCase().includes(q)) return false;
+          if (isFusionTab && !FUSION_RECIPES[d.id]) return false;
+          if (q) {
+            const nameMatch = d.name.toLowerCase().includes(q) || d.id.toLowerCase().includes(q);
+            const recipeMatch = isFusionTab && FUSION_RECIPES[d.id].some(ing => ing.id.toLowerCase().includes(q));
+            if (!nameMatch && !recipeMatch) return false;
+          }
           if (state.indexMissingOnly) {
             const hasMissing = TIERS.some(tName => !isDroidCollected(d.id, tName));
             if (!hasMissing) return false;
@@ -3127,7 +3344,7 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
         });
 
         if (items.length === 0) {
-          container.innerHTML = `<p class="font-body text-body-sm text-on-surface-variant py-gutter-md text-center">${t('indexMissingEmpty')}</p>`;
+          container.innerHTML = `<p class="font-body text-body-sm text-on-surface-variant py-gutter-md text-center">${isFusionTab ? t('indexFusionEmpty') : t('indexMissingEmpty')}</p>`;
           return;
         }
 
@@ -3137,19 +3354,28 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
 
           const chips = TIERS.map(tName => {
             const collected = isDroidCollected(d.id, tName);
-            const tc = TIER_COLORS[tName] || TIER_COLORS.BASE;
+            const chipCls = getTierChipClass(tName, collected, state.kyberColor);
             if (collected) {
-              return `<button type="button" data-missing-droid="${d.id}" data-missing-tier="${tName}" class="px-gutter-xs py-gutter-xs rounded-sm border ${tc.border} ${tc.text} bg-surface-container-lowest font-mono text-label-sm">${tName} ✓</button>`;
+              return `<button type="button" data-missing-droid="${d.id}" data-missing-tier="${tName}" class="px-gutter-xs py-gutter-xs rounded-sm border font-mono text-label-sm ${chipCls}">${tName} ✓</button>`;
             }
-            return `<button type="button" data-missing-droid="${d.id}" data-missing-tier="${tName}" class="px-gutter-xs py-gutter-xs rounded-sm border border-dashed ${tc.border} ${tc.text} bg-surface-container-high opacity-75 hover:opacity-100 font-mono text-label-sm">${tName}</button>`;
+            const unownedStyle = tName === 'KYB' ? chipCls : `border-dashed ${chipCls} opacity-65 hover:opacity-100`;
+            return `<button type="button" data-missing-droid="${d.id}" data-missing-tier="${tName}" class="px-gutter-xs py-gutter-xs rounded-sm border font-mono text-label-sm ${unownedStyle}">${tName}</button>`;
           }).join('');
 
+          const recipe = FUSION_RECIPES[d.id];
+          const recipeBadgeHtml = isFusionTab && recipe
+            ? `<div class="flex flex-wrap items-center gap-1 mt-0.5">${recipe.map(ing => `<span class="px-1.5 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-label-sm text-on-surface-variant"><span class="text-primary">${ing.qty}x</span> ${ing.id}</span>`).join('<span class="font-mono text-label-sm text-outline">+</span>')}</div>`
+            : '';
+
           row.innerHTML = `
-            <div class="flex items-center gap-gutter-sm min-w-36">
-              <div class="w-9 h-9 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center">
+            <div class="flex items-center gap-gutter-sm min-w-44">
+              <button type="button" data-select-droid="${d.id}" class="w-9 h-9 rounded bg-surface-container-high border border-outline-variant hover:border-primary flex items-center justify-center shrink-0">
                 ${getDroidIllustration(d.id, 'w-7 h-7')}
+              </button>
+              <div class="flex flex-col">
+                <button type="button" data-select-droid="${d.id}" class="font-headline text-label-lg text-on-surface hover:text-primary text-left">${d.name}</button>
+                ${recipeBadgeHtml}
               </div>
-              <span class="font-headline text-label-lg text-on-surface">${d.name}</span>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-xs">${chips}</div>
           `;
@@ -3164,8 +3390,44 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
               }
             });
           });
+          row.querySelectorAll('button[data-select-droid]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const dId = btn.getAttribute('data-select-droid');
+              if (dId) {
+                state.indexSelectedDroid = dId;
+                renderIndex();
+              }
+            });
+          });
 
           container.appendChild(row);
+        });
+      }
+
+      const indexTabMissingEl = document.getElementById('index-tab-missing');
+      const indexTabFusionEl = document.getElementById('index-tab-fusion');
+      const syncIndexMissingTabs = () => {
+        if (!indexTabMissingEl || !indexTabFusionEl) return;
+        const isMissing = state.indexMissingTab !== 'fusion';
+        indexTabMissingEl.setAttribute('aria-selected', String(isMissing));
+        indexTabFusionEl.setAttribute('aria-selected', String(!isMissing));
+        indexTabMissingEl.className = isMissing
+          ? 'px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm'
+          : 'px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+        indexTabFusionEl.className = !isMissing
+          ? 'px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm inline-flex items-center gap-gutter-xs'
+          : 'px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm inline-flex items-center gap-gutter-xs';
+      };
+      if (indexTabMissingEl && indexTabFusionEl) {
+        indexTabMissingEl.addEventListener('click', () => {
+          state.indexMissingTab = 'missing';
+          syncIndexMissingTabs();
+          renderIndexMissingList();
+        });
+        indexTabFusionEl.addEventListener('click', () => {
+          state.indexMissingTab = 'fusion';
+          syncIndexMissingTabs();
+          renderIndexMissingList();
         });
       }
 
@@ -3288,9 +3550,48 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
       const importBtn = document.getElementById('import-json-btn');
       const importInput = document.getElementById('import-json-input');
 
+      const settingsMenuWrap = document.getElementById('settings-menu-wrap');
+      const settingsMenuBtn = document.getElementById('settings-menu-btn');
+      const settingsDropdown = document.getElementById('settings-dropdown');
+      const closeSettingsMenu = () => {
+        if (settingsDropdown) settingsDropdown.hidden = true;
+        if (settingsMenuBtn) settingsMenuBtn.setAttribute('aria-expanded', 'false');
+      };
+      if (settingsMenuBtn && settingsDropdown) {
+        settingsMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const opening = settingsDropdown.hidden;
+          settingsDropdown.hidden = !opening;
+          settingsMenuBtn.setAttribute('aria-expanded', String(opening));
+        });
+        document.addEventListener('click', (e) => {
+          if (settingsMenuWrap && !settingsMenuWrap.contains(e.target)) {
+            closeSettingsMenu();
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeSettingsMenu();
+        });
+      }
+
       if (exportBtn) {
-        exportBtn.addEventListener('click', () => {
+        exportBtn.addEventListener('click', async () => {
+          closeSettingsMenu();
           const jsonText = buildExportPayload();
+          if ('showSaveFilePicker' in window) {
+            try {
+              const handle = await window.showSaveFilePicker({
+                suggestedName: 'droidbase-backup.json',
+                types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+              });
+              const writable = await handle.createWritable();
+              await writable.write(jsonText);
+              await writable.close();
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(jsonText).catch(() => {});
           }
@@ -3300,6 +3601,7 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
 
       if (importBtn && importInput) {
         importBtn.addEventListener('click', () => {
+          closeSettingsMenu();
           importInput.value = '';
           importInput.click();
         });
@@ -3491,6 +3793,8 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
       const cloudBtn = document.getElementById('cloud-sync-btn');
       const cloudIcon = document.getElementById('cloud-sync-icon');
       const cloudLabel = document.getElementById('cloud-sync-label');
+      const cloudMenuIcon = document.getElementById('cloud-menu-icon');
+      const cloudMenuLabel = document.getElementById('cloud-menu-label');
       const cloudAuthPanel = document.getElementById('cloud-auth-panel');
       const cloudResetPanel = document.getElementById('cloud-reset-panel');
       const cloudConnectedPanel = document.getElementById('cloud-connected-panel');
@@ -3527,11 +3831,20 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
         if (cloudIcon) {
           cloudIcon.textContent = loggedIn ? 'cloud_done' : 'cloud_off';
           cloudIcon.className = loggedIn
-            ? 'material-symbols-outlined text-body-sm text-success'
-            : 'material-symbols-outlined text-body-sm';
+            ? 'material-symbols-outlined text-body-md text-success'
+            : 'material-symbols-outlined text-body-md text-on-surface-variant';
         }
         if (cloudLabel) {
-          cloudLabel.textContent = loggedIn ? cloudAuth.username : t('cloudSyncBtn');
+          cloudLabel.textContent = loggedIn ? cloudAuth.username : t('settingsMenuLabel');
+        }
+        if (cloudMenuIcon) {
+          cloudMenuIcon.textContent = loggedIn ? 'cloud_done' : 'cloud_off';
+          cloudMenuIcon.className = loggedIn
+            ? 'material-symbols-outlined text-body-sm text-success'
+            : 'material-symbols-outlined text-body-sm text-on-surface-variant';
+        }
+        if (cloudMenuLabel) {
+          cloudMenuLabel.textContent = loggedIn ? cloudAuth.username : t('cloudSyncBtn');
         }
         if (loggedIn) cloudResetView = false;
         if (cloudAuthPanel) cloudAuthPanel.hidden = loggedIn || cloudResetView;
@@ -3724,6 +4037,7 @@ const REBIRTH_PATHS = {"1":[{"level":1,"credits":"10K","unlocks":"WORKER SLOT","
 
       if (cloudBtn && cloudModal) {
         cloudBtn.addEventListener('click', () => {
+          closeSettingsMenu();
           cloudResetView = false;
           showCloudMsg(cloudMsgEl, '', false);
           showCloudMsg(cloudResetMsgEl, '', false);

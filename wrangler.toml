@@ -1,0 +1,11 @@
+name = "droidbase-tactical"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "droidbase_sync"
+id = "11f1b34b8bd6498683a215b59b3d6a38"
